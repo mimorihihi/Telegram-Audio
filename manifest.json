@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Telegram WebA Audio Saver",
+  "version": "1.0.0",
+  "description": "Them nut tai cac file am thanh tren Telegram WebA (web.telegram.org/a/).",
+  "permissions": ["downloads"],
+  "host_permissions": ["https://web.telegram.org/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.telegram.org/a/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["injected.js"],
+      "matches": ["https://web.telegram.org/*"]
+    }
+  ]
+}
